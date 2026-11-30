@@ -123,12 +123,12 @@
       "stop_price": 25.36,
       "target_price": 27.31,
       "sector": "Consumer Defensive",
-      "current_price": 26.49,
-      "current_value": 13827.78,
+      "current_price": 26.42,
+      "current_value": 13791.24,
       "cost_basis": 13050.0,
       "brokerage_in": 0.0,
-      "unrealized_pnl": 777.78,
-      "unrealized_pnl_pct": 5.96000000000001,
+      "unrealized_pnl": 741.24,
+      "unrealized_pnl_pct": 5.679999999999996,
       "hold_days": 4,
       "held_sessions": 4,
       "hold_sessions": 10,
@@ -1669,7 +1669,7 @@
     "2026-11-27"
   ],
   "equity_peak": 103487.41,
-  "broker_equity": 100231.53,
+  "broker_equity": 100194.99,
   "alpaca_order_ledger": [
     {
       "source": "poll",
