@@ -16,11 +16,204 @@ OK: Universe loaded:
 
 OK: All functions loaded
 DAILY STOCK SCREENER v6.2
-   Time:   2026-12-01 11:40
+   Time:   2026-12-01 21:55
    Folder: /home/runner/work/LLM-Portfolio-Manager/LLM-Portfolio-Manager/StockScreener
    Stocks: 903 | ETFs: 26
 =================================================================
 note: No config_overrides.json — using defaults
   Discord: bot can post to #alpaca-bot-1 (server 412586050452455424)
-  Broker sync: Cash set from broker: 73288.47 -> 73288.47
-  No completed trading session (before 16:15 ET); broker state reconciled only
+  Broker sync: Closed ORLY: 79 @ 93.31 (broker confirmed)
+  Broker sync: Closed CAH: 64 @ 272.3903 (broker confirmed)
+  Broker sync: Cash set from broker: 98092.94 -> 98092.94
+ALPACA PAPER ACCOUNT: $98,092.94 (-1,907.06 / -1.9% vs $100,000 starting)
+Cash: $98,092.94  |  Positions: 0/5  |  Deployed: 0%  |  Idle: 100%
+Sector exposure: none
+Broker P&L: $-1,907.06 all-time  |  no closed trades this week
+
+Step 1/8: Updating past results + exit signals...
+
+Step 2/8: Market context...
+
+Market context...
+  VIX:  19.26 (p73.3) -> MODERATE (p73 neutral) (1.0x)
+  QQQ:  $670.01 | BEARISH (-4.70% vs 50MA)
+  SPY today: +0.84%
+  10Y yield: 5.05% (+2.58%)  DXY: 104.75 (+0.34%)  Nikkei: +2.32%
+  Futures:  ES=+0.90%  NQ=+1.64%
+
+Step 3/8: Fetching all data (parallel)...
+  Alpaca: 926/926 tickers
+  Downloaded: 926/926 tickers
+  WARNING: No NVIDIA chat model answered the probe — keeping hardcoded rotation.
+  RSS feeds active: 13/16 | Headlines: 78
+  Fetching news for all 900 stocks (parallel)...
+  News found: 0/900 stocks have news today
+  Fetching fundamentals for all 898 stocks (parallel)...
+  Full fundamentals: 425/898 stocks
+  Sector ranks - Top 3: ['Communication Services', 'Technology', 'Industrials'] | Perf: Communication Services:+6.2% | Technology:+5.4% | Industrials:+5.2% | Energy:+4.4% | Consumer Cyclical:+3.1%
+  Sector flows: TOP Technology +2.4% | BOT Healthcare -1.4%
+
+Step 4/8: Bidirectional screening...
+
+Phase 2 - Technical screening (924 tickers)...
+  Passed: 14 | Rejected: Price:0 MA:529 Vol:294 RSI:2 Liq:48 ADX:11
+
+Phase 3 - News screening all 924 stocks...
+  News rescued: 0 stocks → []
+
+Phase 4 - Merging candidate pools...
+  Total candidates: 14
+    BOTH (tech+news): 0  TECHNICAL: 14  NEWS: 0
+
+Step 4.5/8: Stream B - headline ticker extraction...
+  LLM model fallback: meta/llama-3.3-70b-instruct -> meta/llama-3.1-70b-instruct (410 model unavailable)
+  LLM attempt 1/2 failed [meta/llama-3.3-70b-instruct]: HTTPError (HTTP 410)
+  -> NVIDIA throttled; answered via OpenRouter.
+  Stream B: Processing headline mentions: ['AMZN', 'DIS', 'LITE', 'MRVL', 'NVDA', 'OKTA']
+  Stream B added: AMZN | $262.59 | RSI 53.9
+  Stream B added: DIS | $131.0 | RSI 75.1
+  Stream B added: LITE | $580.49 | RSI 45.9
+  Stream B added: MRVL | $153.75 | RSI 45.2
+  Stream B added: NVDA | $156.75 | RSI 41.8
+  Stream B added: OKTA | $206.59 | RSI 54.4
+  Sector sentiment derived: 7/11 sectors from 16 stocks
+
+Step 4.6/8: Options P/C + insider + congress + SEC 8-K...
+  Fetching options + insider data for 20 candidates...
+  Options data: 0/20 | Insider signals: 14/20
+  Congress trades: all sources unavailable (no cache)
+
+Phase 5.5 - Computing score breakdown (20 candidates)...
+  Pre-score top 5: PINS(55=40T+15N [vader:NEUTRAL])  BE(54=38T+16N [vader:NEUTRAL])  AMZN(52=34T+18N [vader:NEUTRAL])  MRVL(52=34T+18N [vader:NEUTRAL])  SN(51=36T+15N [vader:NEUTRAL])
+
+Step 4.7/8: LLM catalyst scoring (every candidate)...
+  Catalyst scoring: 20 stocks → 4 LLM calls...
+  LLM model fallback: meta/llama-3.1-70b-instruct -> nvidia/llama-3.1-nemotron-70b-instruct (410 model unavailable)
+  LLM attempt 1/1 failed [meta/llama-3.1-70b-instruct]: HTTPError (HTTP 410)
+  catalyst_1: NVIDIA provider unavailable or returned empty content
+  ↩️  Critical LLM call recovered via OpenRouter.
+    Batch 1/4 
+  NVIDIA paused for 120s after repeated failures
+  LLM model fallback: nvidia/llama-3.1-nemotron-70b-instruct -> meta/llama-3.1-405b-instruct (410 model unavailable)
+  LLM attempt 1/1 failed [nvidia/llama-3.1-nemotron-70b-instruct]: HTTPError (HTTP 410)
+  catalyst_2: NVIDIA provider unavailable or returned empty content
+  ↩️  Critical LLM call recovered via OpenRouter.
+    Batch 2/4 
+  LLM model fallback: meta/llama-3.1-405b-instruct -> mistralai/mixtral-8x22b-instruct-v0.1 (404 model unavailable)
+  LLM attempt 1/1 failed [meta/llama-3.1-405b-instruct]: HTTPError (HTTP 404)
+  catalyst_3: NVIDIA provider unavailable or returned empty content
+  ↩️  Critical LLM call recovered via OpenRouter.
+    Batch 3/4 
+  LLM model fallback: mistralai/mixtral-8x22b-instruct-v0.1 -> google/gemma-2-27b-it (410 model unavailable)
+  LLM attempt 1/1 failed [mistralai/mixtral-8x22b-instruct-v0.1]: HTTPError (HTTP 410)
+  catalyst_4: NVIDIA provider unavailable or returned empty content
+  ↩️  Critical LLM call recovered via OpenRouter.
+    Batch 4/4 
+  Catalyst scoring done — 6 auto-dropped, 14 remain
+
+Step 5/8: News intelligence (3 layers + analyst actions + SEC filings)...
+
+Phase 5 - News intelligence (14 candidates, 3 layers)...
+  NVIDIA paused for 120s after repeated failures
+  LLM model fallback: google/gemma-2-27b-it -> meta/llama-3.1-8b-instruct (404 model unavailable)
+  LLM attempt 1/2 failed [google/gemma-2-27b-it]: HTTPError (HTTP 404)
+  LLM model fallback: meta/llama-3.1-8b-instruct -> meta/llama-3.3-70b-instruct (410 model unavailable)
+  LLM attempt 2/2 failed [meta/llama-3.1-8b-instruct]: HTTPError (HTTP 410)
+  news: NVIDIA provider unavailable or returned empty content
+  ↩️  Critical LLM call recovered via OpenRouter.
+  Sentiment: NEUTRAL | Adj: -3
+  AUTO DROPPED: MRVL, OKTA
+  12 candidates after news filter
+
+Phase 5.5 - Computing score breakdown (12 candidates)...
+  Pre-score top 5: PINS(55=40T+15N [vader:NEUTRAL])  BE(54=38T+16N [vader:NEUTRAL])  DIS(51=36T+15N [vader:NEUTRAL])  SN(51=36T+15N [vader:NEUTRAL])  NVDA(50=32T+18N [vader:NEUTRAL])
+
+Step 5.5/8: Applying LLM config criteria...
+  12 candidates after config criteria
+  Self-calibration: 37 prior picks, 41% win rate
+
+Step 6/8: LLM final scoring...
+
+Phase 6 - NVIDIA final scoring (12 candidates)...
+  Round 1/3: Ranking 12 candidates...
+  LLM model fallback: meta/llama-3.3-70b-instruct -> meta/llama-3.1-70b-instruct (410 model unavailable)
+  LLM attempt 1/2 failed [meta/llama-3.3-70b-instruct]: HTTPError (HTTP 410)
+  -> NVIDIA throttled; answered via OpenRouter.
+  Round 1 → Top 10: ['BE', 'PINS', 'NVDA', 'LITE', 'NCLH', 'UPS', 'CCL', 'TPR', 'D', 'SN']
+  Round 2/3: Deep-diving top 10...
+  NVIDIA paused for 120s after repeated failures
+  LLM model fallback: meta/llama-3.1-70b-instruct -> nvidia/llama-3.1-nemotron-70b-instruct (410 model unavailable)
+  LLM attempt 1/2 failed [meta/llama-3.1-70b-instruct]: HTTPError (HTTP 410)
+  -> NVIDIA throttled; answered via OpenRouter.
+  Round 2 → analyses for ['BE', 'PINS', 'NVDA', 'UPS', 'LITE', 'CCL', 'NCLH', 'SN', 'TPR', 'D']
+  Round 3/3: Final deliberation...
+  LLM model fallback: nvidia/llama-3.1-nemotron-70b-instruct -> meta/llama-3.1-405b-instruct (410 model unavailable)
+  LLM attempt 1/2 failed [nvidia/llama-3.1-nemotron-70b-instruct]: HTTPError (HTTP 410)
+  LLM model fallback: meta/llama-3.1-405b-instruct -> mistralai/mixtral-8x22b-instruct-v0.1 (404 model unavailable)
+  LLM attempt 2/2 failed [meta/llama-3.1-405b-instruct]: HTTPError (HTTP 404)
+  final: NVIDIA provider unavailable or returned empty content
+  OpenRouter fallback failed [nvidia/nemotron-3-ultra-550b-a55b:free]: _ReplyCutOff: reply cut off at max_tokens
+  OpenRouter fallback failed [google/gemma-4-31b-it:free]: HTTPError (HTTP 429)
+  OpenRouter fallback failed [google/gemma-4-26b-a4b-it:free]: HTTPError (HTTP 429)
+  final: OpenRouter provider unavailable or returned empty content
+  NVIDIA paused for 120s after repeated failures
+  LLM model fallback: mistralai/mixtral-8x22b-instruct-v0.1 -> google/gemma-2-27b-it (410 model unavailable)
+  LLM attempt 1/2 failed [mistralai/mixtral-8x22b-instruct-v0.1]: HTTPError (HTTP 410)
+  LLM model fallback: google/gemma-2-27b-it -> meta/llama-3.1-8b-instruct (404 model unavailable)
+  LLM attempt 2/2 failed [google/gemma-2-27b-it]: HTTPError (HTTP 404)
+  final: NVIDIA-retry provider unavailable or returned empty content
+  Round 3 failed: ValueError: NVIDIA-retry provider unavailable or returned empty content
+  LLM configuration proposals disabled (self-tuning opt-in is off); no automatic tuning.
+
+█████████████████████████████████████████████████████████████████
+  TODAY'S PICK  —  Tuesday, Dec 01 2026
+█████████████████████████████████████████████████████████████████
+  Market:  VIX 19.3 (MODERATE (p73 neutral))  |  QQQ BEARISH  |  SPY +0.96%
+  Macro:   The S&P 500 suffered its worst November since 2008, yet the Dow notched a sixth 
+─────────────────────────────────────────────────────────────────
+  NO PICK TODAY
+  Data/LLM validation incomplete; no new order queued.
+█████████████████████████████████████████████████████████████████
+  Broker: in sync (0 position(s))
+
+Step 8/8: Saving results...
+Report saved → /home/runner/work/LLM-Portfolio-Manager/LLM-Portfolio-Manager/StockScreener/report_latest.html
+
+────────────────────────────────────────────────────────────
+  CONFIRMED PICKS: 13/37 wins (35.1%) | avg 10d -1.5% | 1 pending
+  WATCH LIST: 40/82 wins (48.8%) | avg 10d -1.2% | 26 pending
+  Full report → /home/runner/work/LLM-Portfolio-Manager/LLM-Portfolio-Manager/StockScreener/report_latest.html
+────────────────────────────────────────────────────────────
+  run-digest (746 chars):
+ALPACA - Dec 01 2026
+Live paper account.
+
+WHAT HAPPENED TODAY
+- SOLD 79 ORLY at $93.31 — made $57
+- SOLD 64 CAH at $272.39 — lost $356
+
+WHAT YOU HOLD (0)
+- Nothing. The whole balance is in cash
+
+MONEY
+- Cash $98,093  |  In shares $0
+- Total $98,093 (down $1,907, -1.9% since start)
+- NOTE $868 of realised money is not accounted for by any closed trade - one is probably recorded wrong
+
+SINCE TRADING ON ALPACA
+- 24 trades finished: 8 made money, 13 lost money, 3 broke even
+- Win rate 38% (8 of 21 that moved)
+- Won $4,372 across 8 trades (average +3.0%)
+- Lost $7,147 across 13 trades (average -3.9%)
+- Banked $2,775 loss
+
+NEXT ORDER
+- Nothing ordered, because:
+  the final decision did not pass
+
+STATUS
+- Checks: failed
+- Blocked: failed:final
+
+  Discord run-digest: sent -> channel 1550275967325310996 msg 1577446293650014312
+  WhatsApp run-digest: sent
